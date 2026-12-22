@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nine Ix — IT Consultancy | Dream It Possible</title>
+    <meta name="description" content="Nine Ix is an Information Technology Company and IT consultancy based in Ghana/AFRICA, providing 24/7 strategic IT advisory, cloud infrastructure, custom software, and managed operations.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono (minimal metadata accents) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
+                    colors: {
+                        canvas: '#FAFAFA',
+                        surface: '#FFFFFF',
+                        navy: '#0F172A',
+                        navyLight: '#1E293B',
+                        royal: '#1D4ED8',
+                        royalHover: '#2563EB',
+                        subtle: '#E2E8F0',
+                        slateMuted: '#475569',
+                        slateDim: '#64748B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+
+        /* Subtle corporate architectural grid for hero background */
+        .corporate-grid {
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, rgba(226, 232, 240, 0.65) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(226, 232, 240, 0.65) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        /* Subtle elevated card hover transition */
+        .exec-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .exec-card:hover {
+            transform: translateY(-2px);
+            border-color: #CBD5E1;
+            box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.08);
+        }
+
+        ::selection {
+            background-color: #1D4ED8;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- 1. CLEAN STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-subtle">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Wordmark & Emblem -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-lg bg-navy flex items-center justify-center text-white shadow-sm group-hover:bg-royal transition-colors">
+                    <span class="font-display font-bold text-sm tracking-tight leading-none">9x</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-base tracking-tight text-navy leading-none">Nine Ix</span>
+                    <span class="text-[10px] font-medium text-slateDim tracking-wide uppercase mt-0.5">IT Consultancy</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slateMuted">
+                <a href="#services" class="hover:text-navy transition-colors">Services</a>
+                <a href="#approach" class="hover:text-navy transition-colors">Approach</a>
+                <a href="#availability" class="hover:text-navy transition-colors">Availability</a>
+                <a href="#contact" class="hover:text-navy transition-colors">Contact</a>
+            </nav>
+
+            <!-- Primary CTA & Mobile Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy text-white hover:bg-royal text-sm font-medium transition-colors shadow-sm">
+                    Start a Conversation
+                </a>
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-subtle text-slateMuted hover:text-navy hover:bg-slate-50 transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-subtle bg-white px-4 py-4 space-y-2 shadow-lg">
+            <a href="#services" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slateMuted hover:bg-slate-50 hover:text-navy">Services</a>
+            <a href="#approach" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slateMuted hover:bg-slate-50 hover:text-navy">Approach</a>
+            <a href="#availability" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slateMuted hover:bg-slate-50 hover:text-navy">Availability</a>
+            <a href="#contact" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slateMuted hover:bg-slate-50 hover:text-navy">Contact</a>
+            <div class="pt-2">
+                <a href="https://wa.me/68226460" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-royal text-white text-sm font-medium">
+                    Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. EXECUTIVE HERO SECTION -->
+        <section class="relative overflow-hidden border-b border-subtle bg-white">
+            <div class="absolute inset-0 corporate-grid pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    <!-- Left Copy Column -->
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-royal text-xs font-semibold tracking-wide mb-6">
+                            <span class="w-1.5 h-1.5 rounded-full bg-royal"></span>
+                            Information Technology Company &middot; Ghana/AFRICA
+                        </div>
+
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-navy leading-[1.08]">
+                            Dream It Possible.
+                        </h1>
+
+                        <p class="mt-6 text-base sm:text-lg text-slateMuted leading-relaxed max-w-2xl">
+                            Nine Ix is a strategic IT consultancy partnering with forward-thinking organizations to architect scalable cloud infrastructure, build resilient software systems, and accelerate digital transformation—backed by 24/7 operational support.
+                        </p>
+
+                        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+                            <a href="https://wa.me/68226460" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-royal hover:bg-royalHover text-white text-sm font-semibold shadow-sm transition-colors">
+                                Chat on WhatsApp
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </a>
+                            <a href="#services"
+                               class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-slate-50 text-navy border border-subtle text-sm font-semibold transition-colors">
+                                Explore Services
+                            </a>
+                        </div>
+
+                        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slateDim font-medium">
+                            <span class="inline-flex items-center gap-2">
+                                <span class="text-slate-300">&bull;</span>
+                                24/7 Always-On Support
+                            </span>
+                            <span class="inline-flex items-center gap-2">
+                                <span class="text-slate-300">&bull;</span>
+                                Direct Senior Advisory
+                            </span>
+                            <span class="inline-flex items-center gap-2">
+                                <span class="text-slate-300">&bull;</span>
+                                Africa/Accra (GMT+0)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Right Structured Executive Metrics Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white border border-subtle rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-900/[0.04]">
+                            <div class="flex items-center justify-between pb-5 border-b border-subtle">
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-slateDim">Operational Profile</p>
+                                    <p class="font-display font-bold text-navy text-lg mt-0.5">Nine Ix Advisory</p>
+                                </div>
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold">
+                                    Open 24/7
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 mt-6">
+                                <div class="p-4 rounded-xl bg-canvas border border-subtle">
+                                    <p class="font-display text-2xl font-bold text-navy">24/7</p>
+                                    <p class="text-xs font-medium text-slateMuted mt-1">Continuous Availability</p>
+                                    <p class="text-[11px] text-slateDim mt-0.5">Sun – Sat, 24 hours</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-canvas border border-subtle">
+                                    <p id="hero-gmt-clock" class="font-mono text-xl font-medium text-navy">--:--</p>
+                                    <p class="text-xs font-medium text-slateMuted mt-1.5">Ghana Timezone</p>
+                                    <p class="text-[11px] text-slateDim mt-0.5">Africa/Accra (GMT+0)</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-canvas border border-subtle col-span-2 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs font-semibold text-navy">End-to-End IT Advisory</p>
+                                        <p class="text-[11px] text-slateDim mt-0.5">Strategy, cloud architecture, software &amp; managed ops</p>
+                                    </div>
+                                    <div class="w-9 h-9 rounded-lg bg-blue-50 text-royal flex items-center justify-center shrink-0">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-canvas border border-subtle col-span-2 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs font-semibold text-navy">Direct Executive Dispatch</p>
+                                        <p class="text-[11px] text-slateDim mt-0.5">dev@nine-ix.xyz &middot; WhatsApp Business</p>
+                                    </div>
+                                    <a href="#contact" class="text-xs font-semibold text-royal hover:text-royalHover whitespace-nowrap">
+                                        Connect &rarr;
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CORE SERVICES GRID (BUSINESS + TECH FOCUS) -->
+        <section id="services" class="py-20 sm:py-24 bg-canvas">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-14">
+                    <p class="font-mono text-xs font-medium uppercase tracking-widest text-royal mb-2.5">Core Services</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy">
+                        Enterprise-grade capabilities built for business growth
+                    </h2>
+                    <p class="mt-4 text-base text-slateMuted leading-relaxed">
+                        From high-level technical strategy to hands-on cloud and software delivery, Nine Ix brings clarity and reliability to every layer of your technology stack.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Service 1 -->
+                    <div class="exec-card rounded-xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-lg bg-blue-50 border border-blue-100 text-royal flex items-center justify-center mb-6">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-navy mb-2.5">IT Strategy &amp; Advisory</h3>
+                            <p class="text-sm text-slateMuted leading-relaxed">
+                                Technology roadmaps, architecture reviews, and digital transformation guidance aligned directly with your commercial objectives and budget.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-subtle text-xs font-medium text-slateDim">
+                            Advisory &middot; Roadmapping &middot; Audits
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="exec-card rounded-xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-lg bg-blue-50 border border-blue-100 text-royal flex items-center justify-center mb-6">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-navy mb-2.5">Cloud &amp; Infrastructure Architecture</h3>
+                            <p class="text-sm text-slateMuted leading-relaxed">
+                                Scalable, high-availability cloud deployments, server optimization, and automated CI/CD foundations designed for resilience and cost efficiency.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-subtle text-xs font-medium text-slateDim">
+                            Cloud Ops &middot; Scalability &middot; DevOps
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="exec-card rounded-xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-lg bg-blue-50 border border-blue-100 text-royal flex items-center justify-center mb-6">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 12l2 2 4-4"/></svg>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-navy mb-2.5">Custom Software &amp; Web Systems</h3>
+                            <p class="text-sm text-slateMuted leading-relaxed">
+                                Bespoke web platforms, internal business tools, and customer-facing applications engineered for performance, maintainability, and scale.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-subtle text-xs font-medium text-slateDim">
+                            Web Apps &middot; APIs &middot; Internal Tools
+                        </div>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="exec-card rounded-xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-lg bg-blue-50 border border-blue-100 text-royal flex items-center justify-center mb-6">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-navy mb-2.5">Cybersecurity &amp; Risk Management</h3>
+                            <p class="text-sm text-slateMuted leading-relaxed">
+                                Proactive security assessments, access control hardening, and risk mitigation strategies to protect critical business data and client trust.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-subtle text-xs font-medium text-slateDim">
+                            Hardening &middot; Compliance &middot; Risk Reviews
+                        </div>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="exec-card rounded-xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-lg bg-blue-50 border border-blue-100 text-royal flex items-center justify-center mb-6">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-navy mb-2.5">Data &amp; Systems Integration</h3>
+                            <p class="text-sm text-slateMuted leading-relaxed">
+                                Seamless integration across third-party APIs, legacy platforms, and analytics pipelines to eliminate silos and improve decision-making.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-subtle text-xs font-medium text-slateDim">
+                            APIs &middot; Pipelines &middot; Automation
+                        </div>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="exec-card rounded-xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-lg bg-blue-50 border border-blue-100 text-royal flex items-center justify-center mb-6">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-navy mb-2.5">24/7 Managed Support &amp; Operations</h3>
+                            <p class="text-sm text-slateMuted leading-relaxed">
+                                Round-the-clock monitoring, rapid incident response, and dedicated technical support keeping your systems online across every time zone.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-subtle text-xs font-medium text-slateDim">
+                            24/7 Ops &middot; Monitoring &middot; SLA Support
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. DARK EXECUTIVE FEATURE BAND ("BUILT FOR CONTINUITY") -->
+        <section id="approach" class="bg-navy text-white py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-14 border-b border-slate-800">
+                    <div class="max-w-2xl">
+                        <p class="font-mono text-xs font-medium uppercase tracking-widest text-blue-400 mb-3">Built for Continuity</p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                            Turning ambitious business goals into reliable technology
+                        </h2>
+                    </div>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-md leading-relaxed">
+                        A structured, transparent engagement model that minimizes risk and delivers measurable outcomes from day one.
+                    </p>
+                </div>
+
+                <!-- 3-Step Engagement Process -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-14">
+                    <div class="bg-navyLight/60 border border-slate-800 rounded-xl p-7">
+                        <span class="font-mono text-sm font-medium text-blue-400">01</span>
+                        <h3 class="font-display text-xl font-bold text-white mt-4 mb-3">Discovery &amp; Audit</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            We evaluate your current infrastructure, operational bottlenecks, and strategic objectives to establish a clear, prioritized action plan.
+                        </p>
+                    </div>
+
+                    <div class="bg-navyLight/60 border border-slate-800 rounded-xl p-7">
+                        <span class="font-mono text-sm font-medium text-blue-400">02</span>
+                        <h3 class="font-display text-xl font-bold text-white mt-4 mb-3">Architecture &amp; Execution</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Our team designs and implements secure, scalable systems using clean engineering practices—with direct stakeholder communication at every milestone.
+                        </p>
+                    </div>
+
+                    <div class="bg-navyLight/60 border border-slate-800 rounded-xl p-7">
+                        <span class="font-mono text-sm font-medium text-blue-400">03</span>
+                        <h3 class="font-display text-xl font-bold text-white mt-4 mb-3">Continuous Optimization</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Post-launch, we provide 24/7 operational oversight, performance tuning, and iterative improvements to keep your technology future-ready.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. AVAILABILITY & OPERATIONS SECTION -->
+        <section id="availability" class="py-20 sm:py-24 bg-white border-b border-subtle">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <!-- Left Live Status & Business Details -->
+                    <div class="lg:col-span-5">
+                        <p class="font-mono text-xs font-medium uppercase tracking-widest text-royal mb-2.5">Availability &amp; Operations</p>
+                        <h2 class="font-display text-3xl font-bold tracking-tight text-navy">
+                            Always-on global &amp; local IT support
+                        </h2>
+                        <p class="mt-4 text-sm sm:text-base text-slateMuted leading-relaxed">
+                            Operating 24 hours a day, 7 days a week from Ghana/AFRICA (<span class="font-mono text-xs text-navy bg-slate-100 px-1.5 py-0.5 rounded">GMT+0</span>), Nine Ix provides uninterrupted coverage across local and international business hours.
+                        </p>
+
+                        <!-- Live GMT Clock Badge -->
+                        <div class="mt-7 p-5 rounded-xl bg-canvas border border-subtle flex items-center justify-between gap-4">
+                            <div>
+                                <div class="inline-flex items-center text-xs font-semibold text-emerald-700 mb-1">
+                                    Currently Open &mdash; 24/7 Operations
+                                </div>
+                                <p class="text-xs text-slateDim">Ghana/AFRICA &middot; Africa/Accra</p>
+                            </div>
+                            <div class="text-right">
+                                <p id="live-gmt-clock" class="font-mono text-lg font-medium text-navy">--:--:-- GMT</p>
+                                <p id="live-gmt-date" class="font-mono text-[11px] text-slateDim">--</p>
+                            </div>
+                        </div>
+
+                        <!-- Direct Business Contact Details with Copy Icons -->
+                        <div class="mt-6 space-y-3">
+                            <div class="flex items-center justify-between p-4 rounded-xl border border-subtle bg-white">
+                                <div class="min-w-0">
+                                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slateDim">Email</p>
+                                    <a href="mailto:dev@nine-ix.xyz" class="text-sm font-medium text-navy hover:text-royal transition-colors truncate block">dev@nine-ix.xyz</a>
+                                </div>
+                                <button type="button" onclick="copyValue('dev@nine-ix.xyz', this)" title="Copy email" class="p-2 rounded-lg border border-subtle text-slateDim hover:text-navy hover:bg-slate-50 transition-colors shrink-0">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 rounded-xl border border-subtle bg-white">
+                                <div class="min-w-0">
+                                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slateDim">Website</p>
+                                    <a href="https://nine-ix.xyz" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-navy hover:text-royal transition-colors truncate block">https://nine-ix.xyz</a>
+                                </div>
+                                <button type="button" onclick="copyValue('https://nine-ix.xyz', this)" title="Copy website" class="p-2 rounded-lg border border-subtle text-slateDim hover:text-navy hover:bg-slate-50 transition-colors shrink-0">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 rounded-xl border border-subtle bg-white">
+                                <div class="min-w-0">
+                                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slateDim">WhatsApp Business</p>
+                                    <a href="https://wa.me/68226460" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-navy hover:text-royal transition-colors truncate block">https://wa.me/68226460</a>
+                                </div>
+                                <a href="https://wa.me/68226460" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold transition-colors shrink-0">
+                                    Open Chat
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Crisp 7-Day Weekly Schedule Table -->
+                    <div class="lg:col-span-7 flex flex-col justify-center">
+                        <div class="border border-subtle rounded-2xl overflow-hidden bg-white shadow-sm">
+                            <div class="px-6 py-4 bg-canvas border-b border-subtle flex items-center justify-between">
+                                <h3 class="font-display font-bold text-sm text-navy">Weekly Operating Hours</h3>
+                                <span class="font-mono text-xs text-slateDim">Ghana/AFRICA (GMT)</span>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-subtle text-[11px] font-semibold uppercase tracking-wider text-slateDim">
+                                            <th class="px-6 py-3.5">Day</th>
+                                            <th class="px-6 py-3.5">Operating Window</th>
+                                            <th class="px-6 py-3.5 text-right">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="schedule-table-body" class="divide-y divide-subtle text-sm">
+                                        <!-- Populated dynamically by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. INTERACTIVE CONTACT / INQUIRY SECTION -->
+        <section id="contact" class="py-20 sm:py-24 bg-canvas">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <p class="font-mono text-xs font-medium uppercase tracking-widest text-royal mb-2.5">Contact Us</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy">
+                        Start a conversation with Nine Ix
+                    </h2>
+                    <p class="mt-4 text-base text-slateMuted">
+                        Share a brief overview of your objectives and send it directly to our team via Email or WhatsApp.
+                    </p>
+                </div>
+
+                <form id="inquiry-form" class="bg-white border border-subtle rounded-2xl p-6 sm:p-10 shadow-sm space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="contact-name" class="block text-xs font-semibold text-navy mb-2">Full Name</label>
+                            <input type="text" id="contact-name" required placeholder="Jane Mensah"
+                                   class="w-full px-4 py-2.5 rounded-lg border border-subtle bg-canvas text-sm text-navy placeholder-slate-400 focus:outline-none focus:bg-white focus:border-royal transition-colors">
+                        </div>
+                        <div>
+                            <label for="contact-email" class="block text-xs font-semibold text-navy mb-2">Work Email</label>
+                            <input type="email" id="contact-email" required placeholder="jane@organization.com"
+                                   class="w-full px-4 py-2.5 rounded-lg border border-subtle bg-canvas text-sm text-navy placeholder-slate-400 focus:outline-none focus:bg-white focus:border-royal transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="contact-company" class="block text-xs font-semibold text-navy mb-2">Company / Organization</label>
+                            <input type="text" id="contact-company" placeholder="Acme Holdings Ltd."
+                                   class="w-full px-4 py-2.5 rounded-lg border border-subtle bg-canvas text-sm text-navy placeholder-slate-400 focus:outline-none focus:bg-white focus:border-royal transition-colors">
+                        </div>
+                        <div>
+                            <label for="contact-service" class="block text-xs font-semibold text-navy mb-2">Service Needed</label>
+                            <select id="contact-service"
+                                    class="w-full px-4 py-2.5 rounded-lg border border-subtle bg-canvas text-sm text-navy focus:outline-none focus:bg-white focus:border-royal transition-colors">
+                                <option>IT Strategy &amp; Advisory</option>
+                                <option>Cloud &amp; Infrastructure Architecture</option>
+                                <option>Custom Software &amp; Web Systems</option>
+                                <option>Cybersecurity &amp; Risk Management</option>
+                                <option>Data &amp; Systems Integration</option>
+                                <option>24/7 Managed Support &amp; Operations</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="contact-brief" class="block text-xs font-semibold text-navy mb-2">Project Brief</label>
+                        <textarea id="contact-brief" rows="4" required placeholder="Briefly describe your goals, timeline, or current IT challenges..."
+                                  class="w-full px-4 py-2.5 rounded-lg border border-subtle bg-canvas text-sm text-navy placeholder-slate-400 focus:outline-none focus:bg-white focus:border-royal transition-colors resize-none"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3.5">
+                        <button type="button" id="btn-send-whatsapp"
+                                class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-royal hover:bg-royalHover text-white text-sm font-semibold shadow-sm transition-colors">
+                            Message on WhatsApp
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                        <button type="button" id="btn-send-email"
+                                class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-navy hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-colors">
+                            Send via Email
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        </button>
+                    </div>
+
+                    <p id="form-feedback" class="hidden text-center text-xs font-medium text-emerald-700 pt-1"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. MINIMAL CORPORATE FOOTER -->
+    <footer class="bg-navy text-slate-400 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-7 h-7 rounded-md bg-white text-navy flex items-center justify-center font-display font-bold text-xs">
+                            9x
+                        </div>
+                        <span class="font-display font-bold text-white text-base">Nine Ix</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mt-2.5 font-medium">Dream It Possible</p>
+                    <p class="text-xs text-slate-400 mt-1">Information Technology Company &bull; Ghana/AFRICA</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm">
+                    <a href="#services" class="hover:text-white transition-colors">Services</a>
+                    <a href="#approach" class="hover:text-white transition-colors">Approach</a>
+                    <a href="#availability" class="hover:text-white transition-colors">Availability</a>
+                    <a href="mailto:dev@nine-ix.xyz" class="hover:text-white transition-colors">dev@nine-ix.xyz</a>
+                    <a href="https://wa.me/68226460" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Nine Ix. All rights reserved.</p>
+                <p class="font-mono">https://nine-ix.xyz &middot; 24/7 Operations (GMT+0)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Clean WhatsApp Contact Widget -->
+    <a href="https://wa.me/68226460" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+       class="fixed bottom-6 right-6 z-40 inline-flex items-center px-4 py-3 rounded-full bg-navy text-white hover:bg-royal shadow-lg shadow-slate-900/20 border border-slate-700/50 transition-all hover:-translate-y-0.5">
+        <span class="text-xs font-semibold tracking-wide">WhatsApp</span>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // One-click copy helper (uses execCommand for iframe compatibility)
+        function copyValue(value, btn) {
+            const ta = document.createElement('textarea');
+            ta.value = value;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<span class="text-[11px] font-semibold text-emerald-700 px-1">Copied</span>';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                }, 1500);
+            } catch (e) {
+                console.error('Copy failed', e);
+            }
+            document.body.removeChild(ta);
+        }
+
+        // Live Ghana/AFRICA (GMT) Clock
+        function updateClocks() {
+            const now = new Date();
+            const fullTime = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Africa/Accra',
+                hour12: false,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            }).format(now);
+            const shortTime = fullTime.slice(0, 5);
+            const dateLabel = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Africa/Accra',
+                weekday: 'short',
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            }).format(now);
+
+            document.getElementById('hero-gmt-clock').textContent = shortTime;
+            document.getElementById('live-gmt-clock').textContent = `${fullTime} GMT`;
+            document.getElementById('live-gmt-date').textContent = dateLabel;
+        }
+
+        // 7-Day Weekly Schedule Table
+        function renderSchedule() {
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const today = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Africa/Accra',
+                weekday: 'long'
+            }).format(new Date());
+
+            const tbody = document.getElementById('schedule-table-body');
+            tbody.innerHTML = days.map(day => {
+                const isToday = day === today;
+                return `
+                    <tr class="${isToday ? 'bg-blue-50/50' : 'bg-white'}">
+                        <td class="px-6 py-4 font-medium ${isToday ? 'text-navy font-semibold' : 'text-slateMuted'}">
+                            ${day}
+                            ${isToday ? '<span class="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-royal">Today</span>' : ''}
+                        </td>
+                        <td class="px-6 py-4 text-slateMuted font-mono text-xs">24 Hours (00:00 – 23:59 GMT)</td>
+                        <td class="px-6 py-4 text-right">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700">
+                                Open
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        updateClocks();
+        renderSchedule();
+        setInterval(updateClocks, 1000);
+
+        // Contact Form Handlers
+        function getInquiryData() {
+            return {
+                name: document.getElementById('contact-name').value.trim() || 'Prospective Client',
+                email: document.getElementById('contact-email').value.trim() || 'Not provided',
+                company: document.getElementById('contact-company').value.trim() || 'Not specified',
+                service: document.getElementById('contact-service').value,
+                brief: document.getElementById('contact-brief').value.trim() || 'I would like to discuss a potential engagement with Nine Ix.'
+            };
+        }
+
+        function showFeedback(message) {
+            const el = document.getElementById('form-feedback');
+            el.textContent = message;
+            el.classList.remove('hidden');
+        }
+
+        document.getElementById('btn-send-whatsapp').addEventListener('click', () => {
+            const d = getInquiryData();
+            const text = encodeURIComponent(
+                `Hello Nine Ix,\n\n` +
+                `Name: ${d.name}\n` +
+                `Email: ${d.email}\n` +
+                `Company: ${d.company}\n` +
+                `Service Needed: ${d.service}\n\n` +
+                `Project Brief:\n${d.brief}`
+            );
+            window.open(`https://wa.me/68226460?text=${text}`, '_blank', 'noopener,noreferrer');
+            showFeedback('Opening WhatsApp with your prefilled inquiry...');
+        });
+
+        document.getElementById('btn-send-email').addEventListener('click', () => {
+            const d = getInquiryData();
+            const subject = encodeURIComponent(`Inquiry: ${d.service} — ${d.name}`);
+            const body = encodeURIComponent(
+                `Hello Nine Ix Team,\n\n` +
+                `Name: ${d.name}\n` +
+                `Work Email: ${d.email}\n` +
+                `Company/Organization: ${d.company}\n` +
+                `Service Needed: ${d.service}\n\n` +
+                `Project Brief:\n${d.brief}\n\n` +
+                `Best regards,\n${d.name}`
+            );
+            window.location.href = `mailto:dev@nine-ix.xyz?subject=${subject}&body=${body}`;
+            showFeedback('Opening your email client with your prefilled inquiry...');
+        });
+    </script>
+</body>
+</html>
